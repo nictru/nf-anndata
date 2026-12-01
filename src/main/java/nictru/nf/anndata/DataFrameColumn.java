@@ -9,7 +9,7 @@ import nictru.nf.anndata.store.StoreGroup;
 import nictru.nf.anndata.store.StoreNode;
 
 public class DataFrameColumn {
-    final Object[] data;
+    private final Object[] data;
 
     public DataFrameColumn(StoreGroup group, String name) {
         StoreNode child = group.getChild(name);
@@ -52,6 +52,10 @@ public class DataFrameColumn {
 
     private Object[] handleNullableData(StoreGroup dataGroup) {
         return ArrayDataUtils.decodeNullableGroup(dataGroup);
+    }
+
+    public Object[] getData() {
+        return data;
     }
 
     /**
