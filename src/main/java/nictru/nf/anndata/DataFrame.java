@@ -10,11 +10,11 @@ import nictru.nf.anndata.store.StoreGroup;
 import nictru.nf.anndata.store.StoreNode;
 
 public class DataFrame {
-    final String[] colnames;
-    final String[] rownames;
-    final int size;
-    final StoreGroup group;
-    final DataFrameIndex index;
+    private final String[] colnames;
+    private final String[] rownames;
+    private final int size;
+    private final StoreGroup group;
+    private final DataFrameIndex index;
 
     public DataFrame(StoreGroup group) {
         String indexName = getIndexName(group);
@@ -102,6 +102,22 @@ public class DataFrame {
         return IntStream.range(0, codes.length)
                 .mapToObj(i -> codes[i] < 0 ? "" : cats[codes[i]])
                 .toArray(String[]::new);
+    }
+
+    public String[] getColnames() {
+        return colnames;
+    }
+
+    public String[] getRownames() {
+        return rownames;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public DataFrameIndex getIndex() {
+        return index;
     }
 
     public DataFrameColumn get(String name) {

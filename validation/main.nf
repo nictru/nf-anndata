@@ -60,6 +60,13 @@ workflow {
     }
 
     ch_adata.map { ad ->
+        def groupValues = ad.obs.get('louvain').data
+        if (groupValues.size() != ad.n_obs || !groupValues.contains('Dendritic cells')) {
+            error 'Unexpected observation values in the louvain column'
+        }
+    }
+
+    ch_adata.map { ad ->
         if (ad.obs.colnames.size() > 0) {
             def firstCol = ad.obs.colnames[0]
             def col = ad.obs.get(firstCol)

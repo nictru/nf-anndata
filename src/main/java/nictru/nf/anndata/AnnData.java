@@ -16,21 +16,21 @@ import nictru.nf.anndata.store.AnnDataStore;
 public class AnnData implements AutoCloseable {
     private final AnnDataStore store;
 
-    final DataFrame obs;
-    final DataFrame var;
+    private final DataFrame obs;
+    private final DataFrame var;
 
-    final String[] obs_names;
-    final String[] var_names;
+    private final String[] obs_names;
+    private final String[] var_names;
 
-    final int n_obs;
-    final int n_vars;
+    private final int n_obs;
+    private final int n_vars;
 
-    final Set<String> layers;
-    final Set<String> obsm;
-    final Set<String> varm;
-    final Set<String> obsp;
-    final Set<String> varp;
-    final Set<String> uns;
+    private final Set<String> layers;
+    private final Set<String> obsm;
+    private final Set<String> varm;
+    private final Set<String> obsp;
+    private final Set<String> varp;
+    private final Set<String> uns;
 
     // X is optional in AnnData files (can be None)
     private static final String[] REQUIRED_FIELDS = { "layers", "obs", "var", "obsm", "varm", "obsp", "varp", "uns" };
@@ -52,11 +52,11 @@ public class AnnData implements AutoCloseable {
         this.obs = new DataFrame(store.getGroup("obs"));
         this.var = new DataFrame(store.getGroup("var"));
 
-        this.obs_names = this.obs.rownames;
-        this.var_names = this.var.rownames;
+        this.obs_names = this.obs.getRownames();
+        this.var_names = this.var.getRownames();
 
-        this.n_obs = this.obs.size;
-        this.n_vars = this.var.size;
+        this.n_obs = this.obs.getSize();
+        this.n_vars = this.var.getSize();
 
         this.layers = getGroupChildKeys("layers");
         this.obsm = getGroupChildKeys("obsm");
@@ -72,9 +72,57 @@ public class AnnData implements AutoCloseable {
                 "obsp", this.obsp,
                 "varp", this.varp,
                 "uns", this.uns,
-                "obs", new HashSet<>(Arrays.asList(this.obs.colnames)),
-                "var", new HashSet<>(Arrays.asList(this.var.colnames))
+                "obs", new HashSet<>(Arrays.asList(this.obs.getColnames())),
+                "var", new HashSet<>(Arrays.asList(this.var.getColnames()))
             );
+    }
+
+    public DataFrame getObs() {
+        return obs;
+    }
+
+    public DataFrame getVar() {
+        return var;
+    }
+
+    public String[] getObs_names() {
+        return obs_names;
+    }
+
+    public String[] getVar_names() {
+        return var_names;
+    }
+
+    public int getN_obs() {
+        return n_obs;
+    }
+
+    public int getN_vars() {
+        return n_vars;
+    }
+
+    public Set<String> getLayers() {
+        return layers;
+    }
+
+    public Set<String> getObsm() {
+        return obsm;
+    }
+
+    public Set<String> getVarm() {
+        return varm;
+    }
+
+    public Set<String> getObsp() {
+        return obsp;
+    }
+
+    public Set<String> getVarp() {
+        return varp;
+    }
+
+    public Set<String> getUns() {
+        return uns;
     }
 
     private Set<String> getGroupChildKeys(String name) {
@@ -134,8 +182,8 @@ public class AnnData implements AutoCloseable {
 
     private Map<String, Object> dataFrameMap(DataFrame df) {
         Map<String, Object> map = new LinkedHashMap<>();
-        map.put("index", df.index.getName());
-        map.put("columns", Arrays.asList(df.colnames));
+        map.put("index", df.getIndex().getName());
+        map.put("columns", Arrays.asList(df.getColnames()));
         return map;
     }
 
