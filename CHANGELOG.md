@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Update GitHub Actions for Node.js 24 and pin each action to a full commit SHA.
+
 ## [0.5.5] - 2026-12-01
 
 ### Fixed
